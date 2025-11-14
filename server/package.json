@@ -1,0 +1,31 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "download-models": "node download-models.js",
+    "rebuild-opencv": "node scripts/rebuild-opencv.js",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.15.0",
+    "biometric-system": "file:..",
+    "canvas": "^2.11.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "face-api.js": "^0.22.2",
+    "multer": "^2.0.2",
+    "opencv4nodejs": "^5.6.0",
+    "pg": "^8.16.3",
+    "sharp": "^0.33.2"
+  }
+}

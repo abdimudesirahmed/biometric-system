@@ -1,0 +1,14 @@
+{
+  "name": "biometric-system",
+  "private": true,
+  "scripts": {
+    "verify": "node verify-setup.js",
+    "setup": "npm run verify && echo Setup verification complete.",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm start",
+    "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Start-Process powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -Command cd server; npm start'; Start-Process powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -Command cd client; npm start'\""
+  },
+  "dependencies": {
+    "opencv-build": "^0.1.9"
+  }
+}
