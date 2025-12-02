@@ -5,6 +5,11 @@ require('dotenv').config();
 const registerRoute = require('./routes/register');
 const verifyRoute = require('./routes/verify');
 const identifyRoute = require('./routes/identify');
+const checkinRoute = require('./routes/checkin');
+const adminRoute = require('./routes/admin');
+const adminAuthRoute = require('./routes/adminAuth');
+const userAssetsRoute = require('./routes/userAssets');
+const publicRoute = require('./routes/public');
 const { notFound, errorHandler } = require('./middleware/error');
 const { ensureDatabase } = require('./ensure-db');
 
@@ -15,6 +20,11 @@ app.use(express.json());
 app.use('/api/register', registerRoute);
 app.use('/api/verify', verifyRoute);
 app.use('/api/identify', identifyRoute);
+app.use('/api/checkin', checkinRoute);
+app.use('/api/admin/auth', adminAuthRoute);
+app.use('/api/admin', adminRoute);
+app.use('/api/assets', userAssetsRoute);
+app.use('/api', publicRoute);
 
 app.get('/', (req, res) => res.send('Biometric System Backend Running'));
 
